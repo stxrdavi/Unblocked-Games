@@ -11,6 +11,29 @@ const arcadeNotices = (() => {
   let timer;
   let incoming = new Set();
 
+  function present() {
+    const stage = get('player-stage');
+    const fullscreen = document.fullscreenElement === stage;
+    const host = fullscreen ? stage : document.body;
+    if (box.parentElement !== host) {
+      if (nativePopover && box.matches(':popover-open')) box.hidePopover();
+      host.append(box);
+    }
+    // A regular fixed toast outside fullscreen does not depend on the
+    // browser's popover state. Fullscreen needs the top layer above the game.
+    if (!fullscreen || !nativePopover) {
+      if (nativePopover && box.matches(':popover-open')) box.hidePopover();
+      box.removeAttribute('popover');
+    } else {
+      box.setAttribute('popover', 'manual');
+    }
+    box.hidden = !active;
+    if (active && fullscreen && nativePopover && !box.matches(':popover-open')) {
+      try { box.showPopover(); }
+      catch { box.removeAttribute('popover'); }
+    }
+  }
+
   function show() {
     while (!active && queue.length) {
       const notice = queue.shift();
@@ -18,8 +41,7 @@ const arcadeNotices = (() => {
       active = notice;
       title.textContent = notice.title;
       detail.textContent = notice.detail;
-      box.hidden = false;
-      if (nativePopover) box.showPopover();
+      present();
       timer = setTimeout(dismiss, 5000);
     }
   }
@@ -57,12 +79,8 @@ const arcadeNotices = (() => {
     }
   };
 
-  document.addEventListener('fullscreenchange', () => {
-    const host = document.fullscreenElement === get('player-stage')
-      ? document.fullscreenElement : document.body;
-    if (box.parentElement !== host) host.append(box);
-    if (active && nativePopover && !box.matches(':popover-open')) box.showPopover();
-  });
+  document.addEventListener('fullscreenchange', present);
+  present();
   window.addEventListener('arcade-session-change', () => {
     incoming = new Set();
     queue.length = 0;
