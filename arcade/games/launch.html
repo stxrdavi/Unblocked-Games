@@ -56,7 +56,7 @@ function reportDownload(percent) {
 }
 
 async function readGame(url, plain) {
-  const response = await fetch(url.href + (plain ? '' : '.gz'), {priority:'high'});
+  const response = await fetch(url.href + (plain ? '' : '.gz'), {priority:'high', cache:game === 'bowmasters' ? 'no-cache' : 'default'});
   if (!response.ok || !response.body) throw new Error('Scaricamento non riuscito');
   // Fetch exposes decoded bytes, so the length is comparable only if HTTP
   // did not add its own compression on top of the game file.
