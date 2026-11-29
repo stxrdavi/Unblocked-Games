@@ -245,6 +245,7 @@
   <p>Bastano uno username e una password, senza email.</p>
   <div class="welcome-actions">
     <button class="secondary" type="button" id="welcome-create" autofocus>Crea account</button>
+    <button class="secondary" type="button" id="welcome-login">Accedi</button>
     <button class="secondary" type="button" id="account-guest">Continua come ospite</button>
   </div>
 </dialog>
@@ -645,6 +646,12 @@ get('account-login-mode').addEventListener('click', () => setAccountMode(false))
 get('account-switch').addEventListener('click', () => setAccountMode(true));
 get('account-reveal').addEventListener('click', () => showPassword(get('account-password').type === 'password'));
 get('account-guest').addEventListener('click', () => accountWelcome.close());
+get('welcome-login').addEventListener('click', () => {
+  accountWelcome.close();
+  setAccountMode(false);
+  accountDialog.showModal();
+  get('account-username').focus();
+});
 get('welcome-create').addEventListener('click', () => {
   accountWelcome.close();
   setAccountMode(true);
