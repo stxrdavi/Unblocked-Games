@@ -7,7 +7,7 @@
 <meta name="description" content="Un catalogo di giochi per browser con ricerca e preferiti.">
 <title>Home page - Classroom</title>
 <link rel="icon" type="image/jpeg" href="assets/classroom-favicon.jpg">
-<link rel="stylesheet" href="assets/arcade.css?v=recent-games">
+<link rel="stylesheet" href="assets/arcade.css?v=leaderboards">
 <script src="assets/save-bridge.js?v=2"></script>
 </head>
 <body>
@@ -43,6 +43,7 @@
   </div>
   <div class="header-actions">
     <button class="saved" type="button" id="favorites" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/iconsax.svg#star"></use></svg> Preferiti</button>
+    <button class="saved" type="button" id="leaderboard-open" aria-haspopup="dialog"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/iconsax.svg#category"></use></svg> Leaderboard</button>
     <button class="saved" type="button" id="account-button">
       <span class="account-picture" id="account-picture" aria-hidden="true" hidden><span id="account-initial"></span><img id="account-avatar" alt="" hidden></span>
       <span id="account-name">Accedi</span>
@@ -238,6 +239,22 @@
       </div>
     </section>
   </div>
+</dialog>
+<dialog id="leaderboard-dialog" aria-labelledby="leaderboard-title" aria-describedby="leaderboard-intro">
+  <div class="leaderboard-heading">
+    <div><p class="leaderboard-eyebrow">LA COMMUNITY DI ARCADE</p><h2 id="leaderboard-title">Leaderboard</h2></div>
+    <button class="secondary" type="button" id="leaderboard-close" aria-label="Chiudi la leaderboard"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/iconsax.svg#close"></use></svg></button>
+  </div>
+  <p id="leaderboard-intro">Le prime 50 posizioni, dall'inizio di Arcade.</p>
+  <div class="leaderboard-tabs" role="group" aria-label="Scegli la classifica">
+    <button type="button" data-ranking="players" aria-pressed="true">Ore di gioco</button>
+    <button type="button" data-ranking="games" aria-pressed="false">Giochi più giocati</button>
+    <button type="button" data-ranking="chat" aria-pressed="false">Chat globale</button>
+  </div>
+  <div class="leaderboard-caption"><h3 id="leaderboard-category">Chi gioca di più</h3><span id="leaderboard-unit">Tempo totale</span></div>
+  <p id="leaderboard-status" role="status"></p>
+  <ol id="leaderboard-list" aria-label="Classifica ore di gioco"></ol>
+  <div class="leaderboard-footer"><p id="leaderboard-note"></p><button class="secondary" type="button" id="leaderboard-refresh">Aggiorna</button></div>
 </dialog>
 <dialog id="account-welcome" aria-labelledby="welcome-title" aria-describedby="welcome-description">
   <h2 id="welcome-title">Benvenuto su Arcade</h2>
@@ -1082,6 +1099,7 @@ if (serverMode && !profileSession) {
   accountWelcome.showModal();
 }
 </script>
+<script src="assets/leaderboard.js?v=1"></script>
 <script src="assets/recent-games.js?v=1"></script>
 <script src="assets/profile.js?v=7"></script>
 <script src="assets/profile-search.js?v=3"></script>

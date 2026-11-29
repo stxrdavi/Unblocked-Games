@@ -530,3 +530,43 @@ html:has(:fullscreen) :is(#dm-launcher, #dm-dialog, #global-launcher, #global-ch
 .reset-confirm:focus-visible, #game-reset-cancel:focus-visible { outline:3px solid #ffb4b4; outline-offset:3px; }
 .reset-actions button:disabled { opacity:.6; cursor:wait; }
 #game-reset-status { color:#ffd2d2; font-size:14px; line-height:1.6; }
+
+/* Community rankings: one on-demand request, three accessible views. */
+#leaderboard-dialog { width:min(720px,calc(100% - 28px)); max-height:calc(100dvh - 32px); padding:clamp(20px,4vw,32px); border:1px solid var(--line); border-radius:24px; color:var(--ink); background:var(--paper); box-shadow:0 24px 90px #0009; overflow:auto; }
+#leaderboard-dialog::backdrop { background:#100b1acc; backdrop-filter:blur(5px); }
+.leaderboard-heading { display:flex; align-items:center; justify-content:space-between; gap:18px; }
+.leaderboard-heading h2 { margin:4px 0 0; font:700 clamp(26px,5vw,36px)/1.2 var(--display); letter-spacing:-.04em; }
+.leaderboard-heading button { display:grid; place-items:center; flex:none; width:44px; padding:10px; }
+.leaderboard-eyebrow { margin:0; color:var(--violet); font-size:10px; font-weight:800; letter-spacing:.14em; }
+#leaderboard-intro { margin:12px 0 24px; color:var(--muted); }
+.leaderboard-tabs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; padding:6px; background:var(--canvas); border:1px solid var(--line); border-radius:14px; }
+.leaderboard-tabs button { min-height:46px; padding:9px; border:1px solid transparent; border-radius:10px; background:transparent; color:var(--muted); font-size:13px; font-weight:700; }
+.leaderboard-tabs button[aria-pressed="true"] { background:var(--surface); color:var(--violet); border-color:#b99aff44; }
+.leaderboard-caption { display:flex; justify-content:space-between; align-items:center; gap:16px; margin:26px 0 14px; }
+.leaderboard-caption h3 { margin:0; font-size:17px; }
+.leaderboard-caption span { color:var(--muted); font-size:12px; text-align:right; }
+#leaderboard-list { list-style:none; margin:0; padding:0; display:grid; gap:8px; }
+.leaderboard-row { display:grid; grid-template-columns:36px minmax(0,1fr) auto; align-items:center; gap:14px; min-height:76px; padding:14px; border:1px solid var(--line); border-radius:14px; background:var(--surface); }
+.leaderboard-row:first-child { background:linear-gradient(110deg,#47305f,var(--surface)); border-color:#9472bd; }
+.leaderboard-rank { color:var(--muted); font:700 18px var(--display); font-variant-numeric:tabular-nums; }
+.leaderboard-row:nth-child(-n+3) .leaderboard-rank { color:var(--violet); }
+.leaderboard-identity { min-width:0; display:flex; align-items:center; gap:12px; }
+.leaderboard-identity div { min-width:0; }
+.leaderboard-identity strong { display:block; font-size:14px; overflow-wrap:anywhere; }
+.leaderboard-identity span { display:block; margin-top:3px; color:var(--muted); font-size:12px; }
+.leaderboard-identity img { width:48px; height:48px; object-fit:cover; border-radius:10px; flex:none; }
+.leaderboard-value { text-align:right; font-size:14px; color:var(--acid); font-variant-numeric:tabular-nums; white-space:nowrap; }
+#leaderboard-status { color:var(--muted); font-size:14px; }
+#leaderboard-status:empty { display:none; }
+.leaderboard-footer { display:flex; align-items:center; justify-content:space-between; gap:18px; margin-top:22px; padding-top:18px; border-top:1px solid var(--line); }
+#leaderboard-note { margin:0; color:var(--muted); font-size:12px; }
+#leaderboard-refresh { flex:none; }
+@media(max-width:1100px) { .top .shell { column-gap:16px; grid-template-columns:auto minmax(180px,1fr) auto; } .header-actions { flex-wrap:wrap; justify-content:flex-end; } }
+@media(max-width:680px) { .top .shell { grid-template-columns:minmax(0,1fr); } .top .header-actions { grid-column:1; grid-row:2; justify-content:flex-start; flex-wrap:wrap; } .top .search-wrap { grid-column:1; grid-row:3; } }
+@media(max-width:460px) {
+  .leaderboard-row { grid-template-columns:26px minmax(0,1fr); gap:10px; }
+  .leaderboard-value { grid-column:2; text-align:left; }
+  .leaderboard-tabs { gap:3px; padding:4px; }
+  .leaderboard-tabs button { font-size:12px; padding:8px 4px; }
+  .leaderboard-footer { align-items:flex-start; }
+}
