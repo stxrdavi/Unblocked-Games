@@ -578,3 +578,8 @@ html:has(:fullscreen) :is(#dm-launcher, #dm-dialog, #global-launcher, #global-ch
 .notice-actions { gap:10px; }
 .notice-actions button { min-height:44px; }
 #notice-reply { flex:1; border-color:transparent; }
+
+button.chat-mention { display:inline; padding:0; border:0; border-radius:3px; background:transparent; font:inherit; color:var(--acid); font-weight:700; cursor:pointer; text-align:inherit; }
+button.chat-mention:hover { text-decoration:underline; text-underline-offset:3px; }
+button.chat-mention:focus-visible { outline:2px solid var(--violet); outline-offset:2px; }
+button.chat-mention:disabled { opacity:.65; cursor:wait; }

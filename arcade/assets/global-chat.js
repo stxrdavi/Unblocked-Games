@@ -72,6 +72,30 @@
     return button;
   }
 
+  async function openMention(username, button) {
+    if (button.disabled) return;
+    button.disabled = true;
+    button.setAttribute('aria-busy', 'true');
+    try {
+      const response = await fetch(authBase+'/rest/v1/rpc/arcade_search_profiles', {
+        method:'POST', headers:{apikey:authKey, 'Content-Type':'application/json'},
+        body:JSON.stringify({query:username.toLowerCase()}), signal:AbortSignal.timeout(10000)
+      });
+      if (!response.ok) throw new Error();
+      const profiles = await response.json();
+      const profile = profiles.find(person => person.username.toLowerCase() === username.toLowerCase());
+      if (!panel.open || !button.isConnected) return;
+      if (!profile) { status.textContent = 'Questo profilo non è più disponibile.'; return; }
+      close();
+      get('public-profile').dispatchEvent(new CustomEvent('arcade-open-player', {detail:profile}));
+    } catch {
+      if (panel.open && button.isConnected) status.textContent = 'Impossibile aprire il profilo. Riprova.';
+    } finally {
+      button.disabled = false;
+      button.removeAttribute('aria-busy');
+    }
+  }
+
   function render(messages, session) {
     const ownership = messages.map(message =>
       message.mine === true || (message.mine === undefined && session?.username === message.username));
@@ -104,9 +128,12 @@
       for (const [index, part] of message.body.split(/((?<![\w.@-])@[a-z0-9_.-]+)/gi).entries()) {
         if (index % 2 === 0) bubble.append(part);
         else {
-          const mention = document.createElement('span');
+          const mention = document.createElement('button');
+          mention.type = 'button';
           mention.className = 'chat-mention';
           mention.textContent = part;
+          mention.setAttribute('aria-label', 'Apri il profilo di '+part.slice(1));
+          mention.onclick = () => openMention(part.slice(1), mention);
           bubble.append(mention);
         }
       }
