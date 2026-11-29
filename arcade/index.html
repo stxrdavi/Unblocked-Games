@@ -7,14 +7,14 @@
 <meta name="description" content="Un catalogo di giochi per browser con ricerca e preferiti.">
 <title>Home page - Classroom</title>
 <link rel="icon" type="image/jpeg" href="assets/classroom-favicon.jpg">
-<link rel="stylesheet" href="assets/arcade.css?v=leaderboards">
+<link rel="stylesheet" href="assets/arcade.css?v=notice-preview">
 <script src="assets/save-bridge.js?v=2"></script>
 </head>
 <body>
 <aside id="arcade-notice" aria-label="Notifica Arcade" hidden>
-  <div role="status"><strong id="notice-title"></strong><p id="notice-detail"></p></div>
+  <div role="status"><strong id="notice-title"></strong><p id="notice-detail"></p><p id="notice-preview" hidden></p></div>
   <div class="notice-actions">
-    <button class="secondary" type="button" id="notice-ignore">Ignora</button>
+    <button class="secondary" type="button" id="notice-ignore">Chiudi</button>
     <button class="secondary" type="button" id="notice-reply">Rispondi</button>
   </div>
 </aside>
@@ -1104,11 +1104,11 @@ if (serverMode && !profileSession) {
 <script src="assets/profile.js?v=7"></script>
 <script src="assets/profile-search.js?v=3"></script>
 <script src="assets/game-search.js?v=1"></script>
-<script src="assets/notifications.js?v=2"></script>
+<script src="assets/notifications.js?v=3"></script>
 <script src="assets/friends.js?v=6"></script>
 <script src="assets/chat-avatar.js?v=1"></script>
-<script src="assets/dm.js?v=5"></script>
-<script src="assets/global-chat.js?v=4"></script>
+<script src="assets/dm.js?v=6"></script>
+<script src="assets/global-chat.js?v=5"></script>
 <script src="assets/moderation.js?v=2"></script>
 <script src="assets/online-counts.js?v=2"></script>
 </body>

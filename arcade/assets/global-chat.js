@@ -25,7 +25,7 @@
       const tags = message.body.matchAll(/(?<![\w.@-])@([a-z0-9_.-]+)/gi);
       if (![...tags].some(tag => tag[1].toLowerCase() === session.username.toLowerCase())) continue;
       arcadeNotices.push({
-        title:'Menzione nella chat globale', detail:message.username,
+        title:'Ti hanno menzionato', detail:message.username, body:message.body,
         suppressed:() => panel.open,
         reply:open
       });

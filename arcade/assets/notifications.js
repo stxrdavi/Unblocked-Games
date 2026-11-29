@@ -41,8 +41,11 @@ const arcadeNotices = (() => {
       active = notice;
       title.textContent = notice.title;
       detail.textContent = notice.detail;
+      const preview = get('notice-preview');
+      preview.textContent = String(notice.body || '').slice(0, 500);
+      preview.hidden = !notice.body;
       present();
-      timer = setTimeout(dismiss, 5000);
+      timer = setTimeout(dismiss, 8000);
     }
   }
 

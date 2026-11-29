@@ -570,3 +570,11 @@ html:has(:fullscreen) :is(#dm-launcher, #dm-dialog, #global-launcher, #global-ch
   .leaderboard-tabs button { font-size:12px; padding:8px 4px; }
   .leaderboard-footer { align-items:flex-start; }
 }
+
+#arcade-notice { width:min(360px,calc(100% - 28px)); padding:20px; border:1px solid #a082c066; border-radius:20px; background:linear-gradient(135deg,#30213f,#1b1729); box-shadow:0 18px 55px #0008; }
+#notice-title { display:block; color:var(--violet); font-size:11px; text-transform:uppercase; letter-spacing:.08em; }
+#arcade-notice #notice-detail { margin:8px 0 4px; color:var(--ink); font-weight:750; font-size:15px; }
+#arcade-notice #notice-preview { margin:8px 0 18px; padding:12px 14px; background:#100e1966; border-left:3px solid var(--violet); border-radius:4px 12px 12px 4px; color:var(--ink); font-size:14px; line-height:1.55; white-space:pre-wrap; display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden; }
+.notice-actions { gap:10px; }
+.notice-actions button { min-height:44px; }
+#notice-reply { flex:1; border-color:transparent; }

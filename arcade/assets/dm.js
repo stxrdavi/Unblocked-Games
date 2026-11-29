@@ -31,7 +31,7 @@
       const isNew = previous === undefined ? Date.parse(message.sent_at) >= noticeStart : message.id > previous;
       if (!lastIncoming.has(name) || message.id > lastIncoming.get(name)) lastIncoming.set(name, message.id);
       if (isNew) arcadeNotices.push({
-        title:'Messaggio privato', detail:name,
+        title:'Messaggio privato', detail:name, body:message.body,
         suppressed:() => chatIsOpen(name),
         reply:() => openChat(name)
       });
@@ -50,7 +50,7 @@
       const token = await accessToken(session);
       if (session !== profileSession) return;
       await Promise.allSettled(batch.filter(name => !chatIsOpen(name)).map(async name => {
-        const response = await fetch(authBase+'/rest/v1/rpc/arcade_friend_chat?mine=eq.false&select=id,sent_at', {
+        const response = await fetch(authBase+'/rest/v1/rpc/arcade_friend_chat?mine=eq.false&select=id,sent_at,body', {
           method:'POST', headers:{apikey:authKey, Authorization:'Bearer '+token, 'Content-Type':'application/json'},
           body:JSON.stringify({profile_name:name}), signal:AbortSignal.timeout(8000)
         });
