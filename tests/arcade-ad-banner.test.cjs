@@ -30,10 +30,10 @@ test('closing the consent prompt refuses tracking and never schedules another pr
  const b=setup('rejected');b.advance(210000);assert.equal(b.get('ad-banner').hidden,true);assert.equal(b.get('ad-banner-slot').children.length,0);
 });
 
-test('approved about:blank launcher loads an ad only after consent',()=>{
- const accepted=setup('accepted',true);assert.equal(accepted.get('ad-preferences').hidden,false);assert.equal(accepted.get('ad-banner-slot').children.length,1);
- const pending=setup('',true);assert.equal(pending.get('ad-banner-slot').children.length,0);pending.get('ad-banner-accept').click();assert.equal(pending.get('ad-banner-slot').children.length,1);
- const rejected=setup('rejected',true);assert.equal(rejected.get('ad-banner-slot').children.length,0);assert.equal(rejected.get('ad-banner').hidden,true);
+test('provider-prohibited iframe placements never load ads, even with stored consent',()=>{
+ for(const choice of ['accepted','','rejected']){
+   const a=setup(choice,true);assert.equal(a.get('ad-banner-slot').children.length,0);
+ }
 });
 test('unrelated cross-origin embedding does not load ad scripts',()=>{
  const a=setup('accepted',true,true);assert.equal(a.get('ad-banner-slot').children.length,0);

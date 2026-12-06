@@ -22,14 +22,9 @@
     else document.querySelector('.brand')?.focus({preventScroll:true});
   });
 
-  // The publisher reports Adsterra approval for the site's about:blank launcher.
-  // Allow that same-origin launcher while excluding unrelated embedding sites.
-  if (window.self !== window.top) {
-    try {
-      const topURL = new URL(window.top.location.href);
-      if (topURL.href !== 'about:blank' && topURL.origin !== window.location.origin) return;
-    } catch { return; }
-  }
+  // Adsterra support explicitly prohibits placing these tags inside an iframe.
+  // Information remains available in the launcher; ads run only on direct visits.
+  if (window.self !== window.top) return;
 
   const consentKey = 'arcade-adsterra-consent-v1';
   const units = {

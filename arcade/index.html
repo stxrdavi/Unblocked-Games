@@ -142,7 +142,7 @@
   <p>La scelta viene ricordata nel browser. Puoi cambiarla da «Preferenze pubblicità» in fondo al catalogo. Dopo il caricamento degli annunci, il cambio di preferenza ricarica Arcade per rimuovere il codice attivo. I cookie già impostati possono essere cancellati dalle impostazioni del browser.</p>
   <h3>Chiusura del banner</h3>
   <p>Dopo il consenso, la X nasconde l’annuncio per 3 minuti e 30 secondi. Poi può ricomparire nel catalogo senza essere ricaricato. La X sulla richiesta iniziale rifiuta invece il tracciamento, senza riproporre automaticamente la richiesta.</p>
-  <p>Gli annunci e questa finestra informativa funzionano anche quando apri Arcade dalla calcolatrice nella scheda about:blank. La scelta sul servizio pubblicitario rimane la stessa.</p>
+  <p>Questa finestra informativa funziona anche nella scheda about:blank. Gli annunci sono disponibili soltanto aprendo Arcade direttamente: il provider non permette di inserirli dentro un iframe.</p>
 </dialog>
 <dialog id="game-reset-dialog" aria-labelledby="game-reset-title" aria-describedby="game-reset-warning">
   <div class="reset-emblem" aria-hidden="true"><svg class="icon"><use href="assets/iconsax.svg#reload"></use></svg></div>
@@ -1122,7 +1122,7 @@ if (serverMode && !profileSession) {
   accountWelcome.showModal();
 }
 </script>
-<script src="assets/ad-banner.js?v=5"></script>
+<script src="assets/ad-banner.js?v=6"></script>
 <script src="assets/leaderboard.js?v=1"></script>
 <script src="assets/recent-games.js?v=1"></script>
 <script src="assets/profile.js?v=7"></script>
