@@ -7,7 +7,7 @@
 <meta name="description" content="Un catalogo di giochi per browser con ricerca e preferiti.">
 <title>Home page - Classroom</title>
 <link rel="icon" type="image/jpeg" href="assets/classroom-favicon.jpg">
-<link rel="stylesheet" href="assets/arcade.css?v=ad-banner">
+<link rel="stylesheet" href="assets/arcade.css?v=ad-info-dialog">
 <script src="assets/save-bridge.js?v=2"></script>
 </head>
 <body>
@@ -87,7 +87,7 @@
       <button id="ad-banner-close" type="button" aria-label="Chiudi pubblicità"><svg class="icon" aria-hidden="true"><use href="assets/iconsax.svg#close"></use></svg></button>
       <div id="ad-banner-consent">
         <p>Vuoi consentire la pubblicità di Adsterra? Il servizio può usare cookie e identificatori per gli annunci.</p>
-        <div class="ad-consent-actions"><button class="secondary" id="ad-banner-accept" type="button">Consenti pubblicità</button><button class="secondary" id="ad-banner-reject" type="button">No grazie</button><a href="advertising.html" target="_blank" rel="noopener">Informazioni</a></div>
+        <div class="ad-consent-actions"><button class="secondary" id="ad-banner-accept" type="button">Consenti pubblicità</button><button class="secondary" id="ad-banner-reject" type="button">No grazie</button><button class="secondary" id="ad-info-open" type="button" aria-haspopup="dialog" aria-controls="ad-info-dialog">Maggiori informazioni</button></div>
       </div>
       <div id="ad-banner-slot" hidden></div>
     </aside>
@@ -100,6 +100,7 @@
       <p class="empty" id="empty" hidden></p>
     </section>
     <button class="secondary" id="ad-preferences" type="button" hidden>Preferenze pubblicità</button>
+    <button class="secondary" id="ad-info-footer" type="button" aria-haspopup="dialog" aria-controls="ad-info-dialog">Informazioni sulla pubblicità</button>
   </div>
   <section id="player" class="player" aria-labelledby="game-title" hidden>
     <div class="player-head">
@@ -129,6 +130,20 @@
     <p class="player-note" id="player-note" aria-live="polite" hidden></p>
   </section>
 </main>
+<dialog id="ad-info-dialog" aria-labelledby="ad-info-title">
+  <button class="secondary profile-close" id="ad-info-close" type="button" aria-label="Chiudi informazioni" autofocus><svg class="icon" aria-hidden="true"><use href="assets/iconsax.svg#close"></use></svg></button>
+  <h2 id="ad-info-title">Pubblicità e preferenze</h2>
+  <p>La pubblicità aiuta a sostenere Arcade. Il servizio Adsterra viene caricato soltanto dopo aver scelto «Consenti pubblicità».</p>
+  <h3>Cookie e dati</h3>
+  <p>Adsterra e i suoi partner possono usare cookie, identificatori e informazioni sul dispositivo e sulla navigazione per erogare e misurare gli annunci. Scegliendo «No grazie», il servizio non viene caricato.</p>
+  <p>Le informative complete del provider sono disponibili agli indirizzi seguenti, riportati come testo per mantenere questa finestra dentro Arcade:</p>
+  <p class="ad-policy-address">adsterra.com/privacy-policy-managed/<br>adsterra.com/cookies/</p>
+  <h3>Le tue preferenze</h3>
+  <p>La scelta viene ricordata nel browser. Puoi cambiarla da «Preferenze pubblicità» in fondo al catalogo. Dopo il caricamento degli annunci, il cambio di preferenza ricarica Arcade per rimuovere il codice attivo. I cookie già impostati possono essere cancellati dalle impostazioni del browser.</p>
+  <h3>Chiusura del banner</h3>
+  <p>Dopo il consenso, la X nasconde l’annuncio per 3 minuti e 30 secondi. Poi può ricomparire nel catalogo senza essere ricaricato. La X sulla richiesta iniziale rifiuta invece il tracciamento, senza riproporre automaticamente la richiesta.</p>
+  <p>Gli annunci e questa finestra informativa funzionano anche quando apri Arcade dalla calcolatrice nella scheda about:blank. La scelta sul servizio pubblicitario rimane la stessa.</p>
+</dialog>
 <dialog id="game-reset-dialog" aria-labelledby="game-reset-title" aria-describedby="game-reset-warning">
   <div class="reset-emblem" aria-hidden="true"><svg class="icon"><use href="assets/iconsax.svg#reload"></use></svg></div>
   <p class="reset-eyebrow">AZIONE IRREVERSIBILE</p>
@@ -1107,7 +1122,7 @@ if (serverMode && !profileSession) {
   accountWelcome.showModal();
 }
 </script>
-<script src="assets/ad-banner.js?v=2"></script>
+<script src="assets/ad-banner.js?v=5"></script>
 <script src="assets/leaderboard.js?v=1"></script>
 <script src="assets/recent-games.js?v=1"></script>
 <script src="assets/profile.js?v=7"></script>

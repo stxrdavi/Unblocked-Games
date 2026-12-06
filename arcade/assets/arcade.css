@@ -620,3 +620,12 @@ html:has(:fullscreen) #ad-banner { display:none; }
 @media (min-width:344px) and (max-width:367px) {
   #ad-banner[data-format="mobile"] { max-width:100%; }
 }
+
+#ad-info-dialog { position:fixed; width:min(660px,calc(100% - 24px)); max-height:calc(100dvh - 32px); padding:28px; overflow:auto; overscroll-behavior:contain; border:1px solid var(--line); border-radius:20px; background:var(--paper); color:var(--ink); box-shadow:0 20px 70px #0009; }
+#ad-info-dialog::backdrop { background:#100b1acc; backdrop-filter:blur(4px); }
+#ad-info-dialog h2 { margin:0 48px 20px 0; font:700 26px/1.2 var(--display); }
+#ad-info-dialog h3 { margin:22px 0 8px; font-size:15px; }
+#ad-info-dialog p { margin:10px 0; color:var(--muted); font-size:14px; }
+#ad-info-dialog .ad-policy-address { color:var(--violet); overflow-wrap:anywhere; user-select:text; }
+#ad-info-footer { margin-top:24px; }
+@media (max-width:480px) { #ad-info-dialog { padding:22px 18px; } }

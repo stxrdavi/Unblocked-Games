@@ -6,9 +6,30 @@
   const home = document.getElementById('home');
   if (!banner || !slot || !consent || !preferences || !home) return;
 
-  // Adsterra requires written permission for embedding its tags in an iframe.
-  // Keep the existing about:blank game launcher; enable ads only on direct visits.
-  if (window.self !== window.top) return;
+  const infoDialog = document.getElementById('ad-info-dialog');
+  const infoClose = document.getElementById('ad-info-close');
+  let infoTrigger;
+  const openInfo = event => {
+    if (!infoDialog || infoDialog.open) return;
+    infoTrigger = event.currentTarget;
+    infoDialog.showModal();
+  };
+  document.getElementById('ad-info-open')?.addEventListener('click', openInfo);
+  document.getElementById('ad-info-footer')?.addEventListener('click', openInfo);
+  infoClose?.addEventListener('click', () => infoDialog.close());
+  infoDialog?.addEventListener('close', () => {
+    if (infoTrigger?.getClientRects().length) infoTrigger.focus({preventScroll:true});
+    else document.querySelector('.brand')?.focus({preventScroll:true});
+  });
+
+  // The publisher reports Adsterra approval for the site's about:blank launcher.
+  // Allow that same-origin launcher while excluding unrelated embedding sites.
+  if (window.self !== window.top) {
+    try {
+      const topURL = new URL(window.top.location.href);
+      if (topURL.href !== 'about:blank' && topURL.origin !== window.location.origin) return;
+    } catch { return; }
+  }
 
   const consentKey = 'arcade-adsterra-consent-v1';
   const units = {
@@ -17,6 +38,8 @@
   };
   let choice = '';
   try { choice = localStorage.getItem(consentKey) || ''; } catch {}
+  const closeDuration = 210000; // 3 minutes 30 seconds; retain the existing ad.
+  let reopenTimer;
   let dismissed = false;
   let loaded = false;
   let failed = false;
@@ -52,6 +75,12 @@
   document.getElementById('ad-banner-close').addEventListener('click', () => {
     dismissed = true;
     banner.hidden = true;
+    clearTimeout(reopenTimer);
+    if (choice === 'accepted') {
+      reopenTimer = setTimeout(() => { dismissed = false; update(); }, closeDuration);
+    } else {
+      save('rejected');
+    }
     document.querySelector('.brand')?.focus({preventScroll:true});
   });
   document.getElementById('ad-banner-accept').addEventListener('click', () => { save('accepted'); update(); document.getElementById('ad-banner-close').focus({preventScroll:true}); });
@@ -60,6 +89,7 @@
     // Reloading after a changed choice removes the already loaded third-party code.
     try { localStorage.removeItem(consentKey); } catch {}
     if (loaded) { location.reload(); return; }
+    clearTimeout(reopenTimer);
     choice = ''; dismissed = false; failed = false; update();
     document.getElementById('ad-banner-accept').focus({preventScroll:true});
   });
