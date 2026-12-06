@@ -583,3 +583,40 @@ button.chat-mention { display:inline; padding:0; border:0; border-radius:3px; ba
 button.chat-mention:hover { text-decoration:underline; text-underline-offset:3px; }
 button.chat-mention:focus-visible { outline:2px solid var(--violet); outline-offset:2px; }
 button.chat-mention:disabled { opacity:.65; cursor:wait; }
+
+/* Fixed ad space, kept separate from chat and game controls. */
+#ad-banner {
+  position:fixed; z-index:8; left:50%; bottom:max(12px,env(safe-area-inset-bottom));
+  transform:translateX(-50%); width:752px; max-width:calc(100% - 24px);
+  padding:25px 11px 11px; border:1px solid var(--line); border-radius:14px;
+  background:var(--paper); box-shadow:0 8px 32px #0008;
+}
+#ad-banner[data-format="mobile"] { width:344px; }
+.ad-label { position:absolute; top:5px; left:12px; color:var(--muted); font-size:10px; letter-spacing:.08em; text-transform:uppercase; }
+#ad-banner-close {
+  position:absolute; top:-14px; right:0; display:grid; place-items:center;
+  width:36px; height:36px; padding:0; border:1px solid var(--line); border-radius:50%;
+  color:var(--ink); background:var(--surface); box-shadow:0 3px 12px #0005;
+}
+#ad-banner-close:hover { color:var(--violet); border-color:var(--violet); }
+#ad-banner-slot { width:100%; min-height:90px; display:grid; place-items:center; background:var(--canvas); }
+#ad-banner[data-format="mobile"] #ad-banner-slot { min-height:50px; }
+#ad-banner-slot > iframe { display:block; border:0; }
+#ad-banner-consent p { margin:0 0 10px; font-size:13px; }
+.ad-consent-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+.ad-consent-actions a { color:var(--violet); font-size:12px; }
+#ad-preferences { margin-top:24px; }
+body:has(#home:not([hidden]) #ad-banner:not([hidden])) main { padding-bottom:calc(var(--ad-clearance,160px) + 60px); }
+html:has(:fullscreen) #ad-banner { display:none; }
+@media (max-width:1199px) {
+  body:has(#home:not([hidden]) #ad-banner:not([hidden])) #dm-launcher { bottom:calc(max(16px,env(safe-area-inset-bottom)) + var(--ad-clearance,160px)); }
+  body:has(#home:not([hidden]) #ad-banner:not([hidden])) #global-launcher { bottom:calc(max(16px,env(safe-area-inset-bottom)) + var(--ad-clearance,160px) + 56px); }
+}
+@media (max-width:343px) {
+  #ad-banner[data-format="mobile"] { width:320px; max-width:100%; border:0; padding-inline:0; }
+  #ad-banner-consent { padding-inline:10px; }
+}
+
+@media (min-width:344px) and (max-width:367px) {
+  #ad-banner[data-format="mobile"] { max-width:100%; }
+}

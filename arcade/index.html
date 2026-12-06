@@ -7,7 +7,7 @@
 <meta name="description" content="Un catalogo di giochi per browser con ricerca e preferiti.">
 <title>Home page - Classroom</title>
 <link rel="icon" type="image/jpeg" href="assets/classroom-favicon.jpg">
-<link rel="stylesheet" href="assets/arcade.css?v=mention-links">
+<link rel="stylesheet" href="assets/arcade.css?v=ad-banner">
 <script src="assets/save-bridge.js?v=2"></script>
 </head>
 <body>
@@ -82,6 +82,15 @@
       </div>
       <div id="recent-list" tabindex="0" role="region" aria-label="Scorri i giochi giocati di recente"></div>
     </section>
+    <aside id="ad-banner" aria-label="Pubblicità" hidden>
+      <span class="ad-label">Pubblicità</span>
+      <button id="ad-banner-close" type="button" aria-label="Chiudi pubblicità"><svg class="icon" aria-hidden="true"><use href="assets/iconsax.svg#close"></use></svg></button>
+      <div id="ad-banner-consent">
+        <p>Vuoi consentire la pubblicità di Adsterra? Il servizio può usare cookie e identificatori per gli annunci.</p>
+        <div class="ad-consent-actions"><button class="secondary" id="ad-banner-accept" type="button">Consenti pubblicità</button><button class="secondary" id="ad-banner-reject" type="button">No grazie</button><a href="advertising.html" target="_blank" rel="noopener">Informazioni</a></div>
+      </div>
+      <div id="ad-banner-slot" hidden></div>
+    </aside>
     <section id="catalogo" aria-labelledby="catalog-title">
       <div class="catalog-head">
         <div><h2 id="catalog-title" tabindex="-1">Tutti i giochi</h2><p id="count" class="count" aria-live="polite"></p></div>
@@ -90,6 +99,7 @@
       <div class="grid" id="games"></div>
       <p class="empty" id="empty" hidden></p>
     </section>
+    <button class="secondary" id="ad-preferences" type="button" hidden>Preferenze pubblicità</button>
   </div>
   <section id="player" class="player" aria-labelledby="game-title" hidden>
     <div class="player-head">
@@ -1097,6 +1107,7 @@ if (serverMode && !profileSession) {
   accountWelcome.showModal();
 }
 </script>
+<script src="assets/ad-banner.js?v=2"></script>
 <script src="assets/leaderboard.js?v=1"></script>
 <script src="assets/recent-games.js?v=1"></script>
 <script src="assets/profile.js?v=7"></script>
