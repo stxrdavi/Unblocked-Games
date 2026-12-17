@@ -813,7 +813,7 @@ function warmGame(game) {
   const hint = document.createElement('link');
   hint.rel = 'prefetch';
   // Warm the small launcher for compressed titles. The game itself may be large.
-  const url = new URL(game.compressed ? 'games/launch.html?v=8' : game.url, location.href);
+  const url = new URL(game.compressed ? 'games/launch.html?v=9' : game.url, location.href);
   if (game.compressed) url.searchParams.set('game', game.id);
   hint.href = url.href;
   pendingWarmup = hint;
@@ -1020,7 +1020,7 @@ async function showGame(game, {reloading = false} = {}) {
   }, {once:true});
   // Games need a real, certificate-valid origin for IndexedDB, workers and audio.
   frame.sandbox = 'allow-scripts allow-pointer-lock allow-same-origin allow-downloads';
-  const url = new URL(useLauncher ? 'games/launch.html?v=8' : game.url, gameOrigin + location.pathname);
+  const url = new URL(useLauncher ? 'games/launch.html?v=9' : game.url, gameOrigin + location.pathname);
   if (useLauncher) url.searchParams.set('game', game.id);
   if (resetRevision) url.searchParams.set('reset', resetRevision);
   if (useLauncher && !game.compressed) url.searchParams.set('plain', '1');

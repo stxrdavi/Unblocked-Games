@@ -20,12 +20,12 @@ function relay(initial = {}) {
   runInNewContext(relayScript, context);
   return { values, launch: context.window.configureArcadeMinecraftRelay };
 }
-const publicRelay = 'wss://oxer-26-2-relay-c5f9ad499e09.herokuapp.com';
+const defaultRelay = 'wss://relay.calcolatrice.website';
 const oldRelay = {
   name: 'Arcade LAN', address: 'wss://arcade-lan-relay.onrender.com',
   private: false, token: '', capability: 'both', detected: 'both'
 };
-test('existing Arcade settings migrate to the public relay without changing custom relays or worlds', () => {
+test('existing Arcade settings migrate to the Arcade relay without changing custom relays or worlds', () => {
   const custom = { name: 'Amici è 👾', address: 'wss://custom.example', capability: 'auto' };
   const old = encode([custom, oldRelay]);
   const { values, launch } = relay({
@@ -34,17 +34,33 @@ test('existing Arcade settings migrate to the public relay without changing cust
   launch();
   const profiles = decode(values.get(key));
   assert.deepEqual(profiles[0], custom);
-  assert.equal(profiles[1].address, publicRelay);
+  assert.equal(profiles[1].address, defaultRelay);
   assert.equal(profiles[1].detected, 'both');
   assert.equal(profiles[2].address, 'wss://relay.deev.is');
   assert.equal(profiles[2].detected, 'singleplayer');
-  assert.equal(values.get('arcade-minecraft-relay-backup-v2'), old);
+  assert.equal(values.get('arcade-minecraft-relay-backup-v3'), old);
   assert.equal(values.get('worlds'), 'saved-world-data');
 });
-test('new launches seed a public relay and respect later removals by the player', () => {
+test('the previous Arcade default migrates once and keeps the secondary relay', () => {
+  const priorDefault = {
+    name: 'Heroku public relay', address: 'wss://oxer-26-2-relay-c5f9ad499e09.herokuapp.com',
+    private: false, token: '', capability: 'auto', detected: 'both'
+  };
+  const secondary = {name: 'Eagler P2P relay', address: 'wss://relay.deev.is'};
+  const previous = encode([priorDefault, secondary]);
+  const { values, launch } = relay({[key]: previous, 'arcade-minecraft-relay-v2': '1'});
+  launch();
+  const profiles = decode(values.get(key));
+  assert.equal(profiles[0].address, defaultRelay);
+  assert.deepEqual(profiles[1], secondary);
+  assert.equal(values.get('arcade-minecraft-relay-backup-v3'), previous);
+  launch();
+  assert.deepEqual(decode(values.get(key)), profiles);
+});
+test('new launches seed the Arcade relay and respect later removals by the player', () => {
   const { values, launch } = relay();
   launch();
-  assert.equal(decode(values.get(key))[0].address, publicRelay);
+  assert.equal(decode(values.get(key))[0].address, defaultRelay);
   values.set(key, encode([]));
   launch();
   assert.deepEqual(decode(values.get(key)), []);
@@ -59,15 +75,15 @@ test('existing custom, empty, and legacy lists stay intact across migration', ()
     assert.equal(values.get(storageKey), previous);
   }
 });
-test('a saved public relay is not duplicated and damaged storage recovers', () => {
-  const existing = {name:'My public relay', address:publicRelay + '/'};
+test('a saved Arcade relay is not duplicated and damaged storage recovers', () => {
+  const existing = {name:'My public relay', address:defaultRelay + '/'};
   const migrated = relay({[key]:encode([oldRelay, existing]), 'arcade-minecraft-relay-v1':'1'});
   migrated.launch();
   const profiles = decode(migrated.values.get(key));
-  assert.deepEqual(profiles.filter(p => p.address.replace(/\/+$/, '') === publicRelay), [existing]);
+  assert.deepEqual(profiles.filter(p => p.address.replace(/\/+$/, '') === defaultRelay), [existing]);
   const damaged = relay({[key]:'damaged!'});
   damaged.launch();
-  assert.equal(decode(damaged.values.get(key))[0].address, publicRelay);
+  assert.equal(decode(damaged.values.get(key))[0].address, defaultRelay);
 });
 async function launchGame(game, source, {sync = false, knownSize = true, reset = false} = {}) {
   const html = readFileSync(resolve(root, 'arcade/games/launch.html'), 'utf8');
@@ -133,7 +149,7 @@ test('downloads with unknown size report the startup stage without inventing per
 test('Minecraft setup runs before opening the game; invalid game paths are rejected', async () => {
   const result = await launchGame('eaglecraft-26-3', '<html>Game</html>');
   assert.equal(result.configured, true);
-  assert.deepEqual(result.scripts, ['../assets/game-audio.js', '../assets/minecraft-relay.js?v=2']);
+  assert.deepEqual(result.scripts, ['../assets/game-audio.js', '../assets/minecraft-relay.js?v=3']);
   const invalid = await launchGame('../secrets', '');
   assert.equal(invalid.message.type, 'arcade-game-failed');
   assert.equal(invalid.fetched, undefined);
