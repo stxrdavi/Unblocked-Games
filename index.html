@@ -159,7 +159,7 @@ function openSite(){
   const frame = doc.createElement('iframe');
   frame.title = 'Giochi';
   frame.src = target;
-  frame.allow = "fullscreen; autoplay; gamepad; pointer-lock";
+  frame.allow = "fullscreen; autoplay; gamepad; pointer-lock; cross-origin-isolated *";
   frame.setAttribute('allowfullscreen', '');
   doc.body.append(frame);
   page.opener = null;

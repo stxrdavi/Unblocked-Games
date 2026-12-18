@@ -955,7 +955,7 @@ async function showGame(game, {reloading = false} = {}) {
   frame.className = 'player-frame game-' + game.id;
   frame.title = game.title;
   frame.allowFullscreen = true;
-  frame.allow = 'autoplay; fullscreen; gamepad *; keyboard-map *;';
+  frame.allow = 'autoplay; fullscreen; gamepad *; keyboard-map *; cross-origin-isolated *';
   clearGameFrame();
   get('fullscreen').hidden = true;
   get('game-loading-title').textContent = game.title;
